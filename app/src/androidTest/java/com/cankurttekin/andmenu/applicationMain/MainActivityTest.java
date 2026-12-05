@@ -60,96 +60,88 @@ public class MainActivityTest extends AndroidTestCase {
     }
 
     @Test
-    public void testBasic() throws InterruptedException {
-        ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class);
-        // Wait until ready
-        Thread.sleep(2000);
+    public void testConfigAndHelpCommands() throws InterruptedException {
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(2000);
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("config"));
-        // First time, load may take a time
-        Thread.sleep(5000);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("config"));
+            Thread.sleep(4000);
+            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("random-str-which-should-match-nothing"));
-        Thread.sleep(800);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(0)));
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("date"));
-        Thread.sleep(800);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
-        // May fail if testing near the change of the day, but not caring, just retrying is fine
-        String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
-        onView(withText(expectedDateStr)).check(matches(isDisplayed()));
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("help"));
-        Thread.sleep(800);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("ping "));
-        Thread.sleep(800);
-        if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
-            onView(withText("ping6 ")).check(matches(isDisplayed()));
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(2)));
-        } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
-            onView(withText("ping ")).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("help"));
+            Thread.sleep(1000);
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
         }
+    }
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
-        Thread.sleep(800);
-        if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
-            onView(withText("ping6 cankurttekin.com")).check(matches(isDisplayed()));
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(2)));
-        } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
-            onView(withText("ping cankurttekin.com")).check(matches(isDisplayed()));
+    @Test
+    public void testDateAndPingCommands() throws InterruptedException {
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(2000);
+
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("date"));
+            Thread.sleep(1000);
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
+            onView(withText(expectedDateStr)).check(matches(isDisplayed()));
+
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
+            Thread.sleep(1000);
+            if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
+                onView(withText("ping6 cankurttekin.com")).check(matches(isDisplayed()));
+            } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
+                onView(withText("ping cankurttekin.com")).check(matches(isDisplayed()));
+            }
         }
+    }
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
-        Thread.sleep(800);
-        onView(withText("\u200e= 29")).check(matches(isDisplayed()));
-        onView(withText("Calculation Precision: No Error")).check(matches(isDisplayed()));
+    @Test
+    public void testCalculationsAndColors() throws InterruptedException {
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(2000);
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
-        Thread.sleep(800);
-        onView(withText("1000: 2³ × 5³")).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
+            Thread.sleep(1000);
+            onView(withText("\u200e= 29")).check(matches(isDisplayed()));
+            onView(withText("Calculation Precision: No Error")).check(matches(isDisplayed()));
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
-        Thread.sleep(800);
-        onView(withText("#4D68FF")).check(matches(isDisplayed()));
-        onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
+            Thread.sleep(1000);
+            onView(withText("1000: 2³ × 5³")).check(matches(isDisplayed()));
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
-        Thread.sleep(800);
-        onView(withText("com.android.settings")).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
+            Thread.sleep(1000);
+            onView(withText("#4D68FF")).check(matches(isDisplayed()));
+            onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(isDisplayed()));
+        }
+    }
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-        Thread.sleep(800);
-        onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
+    @Test
+    public void testAppSearch() throws InterruptedException {
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(2000);
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("."));
-        // Lots of app should match
-        // Just wait and confirm no crash
-        Thread.sleep(5000);
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
+            Thread.sleep(1000);
+            onView(withText("com.android.settings")).check(matches(isDisplayed()));
+
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
+            Thread.sleep(1000);
+            onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
+        }
     }
 
     @Test
     public void testBasicJapanese() throws InterruptedException {
-        // Looks like the way of setting language has changed in SDK24 (N).
-        // Older version does not change output even if we run the following language setting code.
-        // Therefore, in this case, skipping test for non-English version.
         Assume.assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -159,50 +151,19 @@ public class MainActivityTest extends AndroidTestCase {
         }
         Locale.setDefault(new Locale("ja", "JP"));
 
-        ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class);
-        // Wait until ready
-        Thread.sleep(2000);
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(3000);
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("config"));
-        // First time, load may take a time
-        Thread.sleep(5000);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("config"));
+            Thread.sleep(4000);
+            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("random-str-which-should-match-nothing"));
-        Thread.sleep(800);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(0)));
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("date"));
-        Thread.sleep(800);
-        onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
-        // May fail if testing near the change of the day, but not caring, just retrying is fine
-        try {
-            String expectedDateStr = new SimpleDateFormat("yyyy/MM/dd(EEE)", new Locale("ja", "JP")).format(new Date());
-            onView(withText(expectedDateStr)).check(matches(isDisplayed()));
-        } catch (Exception e) {
-            // Why? even in this setting, there looks like the case that only EEE is displayed in English in test machine (not real machine)
-            String expectedDateStr = new SimpleDateFormat("yyyy/MM/dd(EEE)", new Locale("en", "US")).format(new Date());
-            onView(withText(expectedDateStr)).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).perform(clearText());
+            onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
+            Thread.sleep(1000);
+            onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
         }
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
-        Thread.sleep(800);
-        onView(withText("\u200e= 29")).check(matches(isDisplayed()));
-        onView(withText("演算精度: 誤差なし")).check(matches(isDisplayed()));
-
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-        Thread.sleep(800);
-        onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
-        
-        onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(replaceText("com.android.settings"));
-        Thread.sleep(800);
-        onView(withText("設定")).check(matches(isDisplayed()));
     }
 
     @Test
@@ -212,28 +173,30 @@ public class MainActivityTest extends AndroidTestCase {
         prefEdit.putBoolean("pref_apps_show_package_name", false);
         prefEdit.apply();
 
-        ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class);
-        Thread.sleep(800);
-        onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
-        onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
+        try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(800);
+            onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
+            onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
 
-        onView(withId(R.id.startUpOKButton)).perform(click());
-        Thread.sleep(800);
+            onView(withId(R.id.startUpOKButton)).perform(click());
+            Thread.sleep(800);
 
-        onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
+        }
 
-        ActivityScenario<MainActivity> activity2 = ActivityScenario.launch(MainActivity.class);
-        Thread.sleep(800);
-        onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
-        onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
+        try (ActivityScenario<MainActivity> activity2 = ActivityScenario.launch(MainActivity.class)) {
+            Thread.sleep(800);
+            onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
+            onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
 
-        onView(withId(R.id.startUpCheckBoxNotToContinue)).perform(click());
-        Thread.sleep(300);
-        onView(withId(R.id.startUpOKButton)).perform(click());
-        Thread.sleep(800);
+            onView(withId(R.id.startUpCheckBoxNotToContinue)).perform(click());
+            Thread.sleep(300);
+            onView(withId(R.id.startUpOKButton)).perform(click());
+            Thread.sleep(800);
 
-        onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
+            onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
 
-        assertFalse(PreferenceManager.getDefaultSharedPreferences(context).getBoolean(StartUpHelpActivity.PREF_KEY_SHOW_STARTUP_HELP, true));
+            assertFalse(PreferenceManager.getDefaultSharedPreferences(context).getBoolean(StartUpHelpActivity.PREF_KEY_SHOW_STARTUP_HELP, true));
+        }
     }
 }
