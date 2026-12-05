@@ -26,7 +26,9 @@ public class ConfigManager {
             SharedPreferences sharedPrefs = PreferenceManager.getDefaultSharedPreferences(context);
             Map<String, ?> allEntries = sharedPrefs.getAll();
             for (Map.Entry<String, ?> entry : allEntries.entrySet()) {
-                prefs.put(entry.getKey(), entry.getValue());
+                if (!entry.getKey().contains("_usage_count_")) {
+                    prefs.put(entry.getKey(), entry.getValue());
+                }
             }
             root.put("preferences", prefs);
 
@@ -83,7 +85,7 @@ public class ConfigManager {
 
                 // Remove keys not present in the new JSON
                 for (String key : sharedPrefs.getAll().keySet()) {
-                    if (!prefs.has(key)) {
+                    if (!key.contains("_usage_count_") && !prefs.has(key)) {
                         editor.remove(key);
                     }
                 }
@@ -91,12 +93,14 @@ public class ConfigManager {
                 // Update or add keys from JSON
                 for (java.util.Iterator<String> it = prefs.keys(); it.hasNext(); ) {
                     String key = it.next();
-                    Object value = prefs.get(key);
-                    if (value instanceof Boolean) editor.putBoolean(key, (Boolean) value);
-                    else if (value instanceof Integer) editor.putInt(key, (Integer) value);
-                    else if (value instanceof Long) editor.putLong(key, (Long) value);
-                    else if (value instanceof Float) editor.putFloat(key, (Float) value);
-                    else if (value instanceof String) editor.putString(key, (String) value);
+                    if (!key.contains("_usage_count_")) {
+                        Object value = prefs.get(key);
+                        if (value instanceof Boolean) editor.putBoolean(key, (Boolean) value);
+                        else if (value instanceof Integer) editor.putInt(key, (Integer) value);
+                        else if (value instanceof Long) editor.putLong(key, (Long) value);
+                        else if (value instanceof Float) editor.putFloat(key, (Float) value);
+                        else if (value instanceof String) editor.putString(key, (String) value);
+                    }
                 }
                 editor.apply();
             }
