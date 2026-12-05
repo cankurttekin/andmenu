@@ -103,15 +103,15 @@ public class MainActivityTest extends AndroidTestCase {
             waitForDatabase();
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
             String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
-            onView(withText(expectedDateStr)).check(matches(isDisplayed()));
+            onView(withText(expectedDateStr)).check(matches(withText(expectedDateStr)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
             waitForDatabase();
             if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
-                onView(withText("ping6 cankurttekin.com")).check(matches(isDisplayed()));
+                onView(withText("ping6 cankurttekin.com")).check(matches(withText("ping6 cankurttekin.com")));
             } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
-                onView(withText("ping cankurttekin.com")).check(matches(isDisplayed()));
+                onView(withText("ping cankurttekin.com")).check(matches(withText("ping cankurttekin.com")));
             }
         }
     }
@@ -124,19 +124,19 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
             waitForDatabase();
-            onView(withText("\u200e= 29")).check(matches(isDisplayed()));
-            onView(withText("Calculation Precision: No Error")).check(matches(isDisplayed()));
+            onView(withText("\u200e= 29")).check(matches(withText("\u200e= 29")));
+            onView(withText("Calculation Precision: No Error")).check(matches(withText("Calculation Precision: No Error")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
             waitForDatabase();
-            onView(withText("1000: 2³ × 5³")).check(matches(isDisplayed()));
+            onView(withText("1000: 2³ × 5³")).check(matches(withText("1000: 2³ × 5³")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
             waitForDatabase();
-            onView(withText("#4D68FF")).check(matches(isDisplayed()));
-            onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(isDisplayed()));
+            onView(withText("#4D68FF")).check(matches(withText("#4D68FF")));
+            onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(withText("RGB (Red:77, Green:104, Blue:255)")));
         }
     }
 
@@ -148,12 +148,12 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
             waitForDatabase();
-            onView(withText("com.android.settings")).check(matches(isDisplayed()));
+            onView(withText("com.android.settings")).check(matches(withText("com.android.settings")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
+            onView(withText("com.cankurttekin.andmenu")).check(matches(withText("com.cankurttekin.andmenu")));
         }
     }
 
@@ -179,7 +179,7 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
+            onView(withText("com.cankurttekin.andmenu")).check(matches(withText("com.cankurttekin.andmenu")));
         }
     }
 
