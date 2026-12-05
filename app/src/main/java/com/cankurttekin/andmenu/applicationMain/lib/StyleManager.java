@@ -25,18 +25,30 @@ public class StyleManager {
 
     public static void applyTextViewStyles(TextView textView, String scope) {
         try {
-            JSONObject styles = getStyles(textView.getContext());
+            Context context = textView.getContext();
+            android.content.SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+            String family = prefs.getString("pref_appearance_font_family", "default");
+
+            JSONObject styles = getStyles(context);
+            if (family.equals("default") || family.isEmpty()) {
+                if (styles.has("ui")) {
+                    JSONObject ui = styles.getJSONObject("ui");
+                    if (ui.has("font_family")) {
+                        family = ui.getString("font_family");
+                    }
+                }
+            }
+
+            if (!family.equals("default") && !family.isEmpty()) {
+                textView.setTypeface(Typeface.create(family, Typeface.NORMAL));
+            }
+
             if (!styles.has("ui")) return;
             JSONObject ui = styles.getJSONObject("ui");
 
             String fontSizeKey = scope + "_font_size";
             if (ui.has(fontSizeKey)) {
                 textView.setTextSize(TypedValue.COMPLEX_UNIT_SP, (float) ui.getDouble(fontSizeKey));
-            }
-
-            if (ui.has("font_family")) {
-                String family = ui.getString("font_family");
-                textView.setTypeface(Typeface.create(family, Typeface.NORMAL));
             }
             
             if (styles.has("colors")) {
@@ -47,6 +59,17 @@ public class StyleManager {
                 }
             }
         } catch (Exception ignored) {}
+    }
+
+    public static void applyFontToView(View view, String scope) {
+        if (view instanceof TextView) {
+            applyTextViewStyles((TextView) view, scope);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup vg = (ViewGroup) view;
+            for (int i = 0; i < vg.getChildCount(); i++) {
+                applyFontToView(vg.getChildAt(i), scope);
+            }
+        }
     }
 
     public static void applyViewPadding(View view, String scope) {

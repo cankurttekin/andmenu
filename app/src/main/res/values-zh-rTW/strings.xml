@@ -102,6 +102,8 @@
     <string name="preferences_item_main_run_mode_summary">允許在命令列快速存取系統設定面板（sys），如 WiFi、藍牙等。</string>
     <string name="preferences_item_text_match_strategy_title">文字搜尋匹配樣式</string>
     <string name="preferences_item_appearance_theme_title">主題</string>
+    <string name="preferences_item_appearance_font_family_title">字體系列</string>
+    <string name="preferences_item_appearance_font_family_summary">選擇在應用中使用的字體系列</string>
     <string name="preferences_item_appearance_placeholder_text_title">Input placeholder text</string>
     <string name="preferences_item_appearance_theme_summary">當此選項變更時，andmenu 會立即重新啟動。</string>
     <string name="preferences_item_appearance_accent_color">重點色彩</string>

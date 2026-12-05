@@ -20,6 +20,7 @@ import androidx.annotation.GravityInt;
 
 import com.cankurttekin.andmenu.R;
 import com.cankurttekin.andmenu.applicationMain.BaseWindowActivity;
+import com.cankurttekin.andmenu.applicationMain.lib.StyleManager;
 import com.cankurttekin.andmenu.applicationMain.theming.AppTheme;
 
 
@@ -203,6 +204,10 @@ public abstract class BaseTheme implements AppTheme {
         LinearLayout centerLL = activity.findViewById(R.id.baseWindowMainLinearLayout);
         if (centerLL != null && centerLL.getChildCount() > 0) {
             centerLL.getChildAt(0).setOnClickListener(null);
+        }
+        View root = activity.findViewById(R.id.baseWindowMainLayoutRoot);
+        if (root != null) {
+            StyleManager.applyFontToView(root, "general");
         }
     }
 

@@ -122,6 +122,8 @@
     <string name="preferences_item_main_run_mode_summary">Quick access to settings panels (sys) like WiFi, Bluetooth, etc. from command line.</string>
     <string name="preferences_item_text_match_strategy_title">Text search matching style</string>
     <string name="preferences_item_appearance_theme_title">Theme</string>
+    <string name="preferences_item_appearance_font_family_title">Font family</string>
+    <string name="preferences_item_appearance_font_family_summary">Select font family used across the app</string>
     <string name="preferences_item_appearance_show_header_title">Show header text</string>
     <string name="preferences_item_appearance_header_text_title">Header text</string>
     <string name="preferences_item_appearance_placeholder_text_title">Input placeholder text</string>

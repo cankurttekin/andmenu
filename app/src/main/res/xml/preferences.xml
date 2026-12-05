@@ -78,6 +78,13 @@
             android:summary="@string/preferences_item_appearance_theme_summary"
             app:iconSpaceReserved="false"
             />
+        <ListPreference
+            android:key="pref_appearance_font_family"
+            android:defaultValue="default"
+            android:title="@string/preferences_item_appearance_font_family_title"
+            android:summary="@string/preferences_item_appearance_font_family_summary"
+            app:iconSpaceReserved="false"
+            />
         <Preference
             android:title="@string/preferences_item_appearance_accent_color"
             app:iconSpaceReserved="false"

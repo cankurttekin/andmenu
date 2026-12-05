@@ -100,6 +100,14 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
         ((ListPreference) findPreference(WebSearchEnginesDatabase.PREF_KEY_DEFAULT_SEARCH)).setEntries(search_engine_entries);
         ((ListPreference) findPreference(WebSearchEnginesDatabase.PREF_KEY_DEFAULT_SEARCH)).setEntryValues(search_engine_entry_values);
 
+        CharSequence[] font_entries = {"Default", "Sans-serif", "Serif", "Monospace", "Cursive", "Sans-serif Light", "Sans-serif Condensed"};
+        CharSequence[] font_values = {"default", "sans-serif", "serif", "monospace", "cursive", "sans-serif-light", "sans-serif-condensed"};
+        ListPreference fontPref = findPreference("pref_appearance_font_family");
+        if (fontPref != null) {
+            fontPref.setEntries(font_entries);
+            fontPref.setEntryValues(font_values);
+        }
+
         findPreference("dummy_pref_app_info").setSummary(String.format(this.getString(R.string.displayedFullVersionString), BuildConfig.VERSION_NAME));
         findPreference("dummy_pref_app_info").setSelectable(false);
 

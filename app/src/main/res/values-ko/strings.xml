@@ -102,6 +102,8 @@
     <string name="preferences_item_main_run_mode_summary">명령어 입력창에서 설정 패널(sys)에 빠르게 접근할 수 있도록 합니다.</string>
     <string name="preferences_item_text_match_strategy_title">문자열 매칭 방법</string>
     <string name="preferences_item_appearance_theme_title">테마</string>
+    <string name="preferences_item_appearance_font_family_title">글꼴 패밀리</string>
+    <string name="preferences_item_appearance_font_family_summary">앱 전체에서 사용할 글꼴 패밀리를 선택하세요</string>
     <string name="preferences_item_appearance_placeholder_text_title">Input placeholder text</string>
     <string name="preferences_item_appearance_theme_summary">테마를 변경하면, andmenu이 재시작합니다.</string>
     <string name="preferences_item_appearance_accent_color">악센트 컬러</string>

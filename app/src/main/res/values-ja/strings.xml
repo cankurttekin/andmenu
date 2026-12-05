@@ -122,6 +122,8 @@
     <string name="preferences_item_main_run_mode_summary">設定画面（sys）へのショートカットをコマンド入力欄で使えるようにします。</string>
     <string name="preferences_item_text_match_strategy_title">検索時の文字列マッチ</string>
     <string name="preferences_item_appearance_theme_title">テーマ</string>
+    <string name="preferences_item_appearance_font_family_title">フォントファミリー</string>
+    <string name="preferences_item_appearance_font_family_summary">アプリ全体で使用するフォントファミリーを選択します</string>
     <string name="preferences_item_appearance_show_header_title">ヘッダーテキストを表示</string>
     <string name="preferences_item_appearance_header_text_title">ヘッダーテキスト</string>
     <string name="preferences_item_appearance_placeholder_text_title">入力欄のプレースホルダ</string>

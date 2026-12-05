@@ -121,6 +121,8 @@
     <string name="preferences_item_main_run_mode_summary">Komut satırından WiFi, Bluetooth vb. sistem ayarlarına (sys) hızlı erişim.</string>
     <string name="preferences_item_text_match_strategy_title">Metin arama eşleşme stili</string>
     <string name="preferences_item_appearance_theme_title">Tema</string>
+    <string name="preferences_item_appearance_font_family_title">Yazı tipi ailesi</string>
+    <string name="preferences_item_appearance_font_family_summary">Uygulama genelinde kullanılacak yazı tipini seçin</string>
     <string name="preferences_item_appearance_show_header_title">Başlık metnini göster</string>
     <string name="preferences_item_appearance_header_text_title">Başlık metni</string>
     <string name="preferences_item_appearance_placeholder_text_title">Girdi yer tutucu metni</string>

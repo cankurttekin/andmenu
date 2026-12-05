@@ -102,6 +102,8 @@
     <string name="preferences_item_main_run_mode_summary">允许在命令行快速访问系统设置面板（sys），如 WiFi、蓝牙等。</string>
     <string name="preferences_item_text_match_strategy_title">文本搜索匹配样式</string>
     <string name="preferences_item_appearance_theme_title">主题</string>
+    <string name="preferences_item_appearance_font_family_title">字体系列</string>
+    <string name="preferences_item_appearance_font_family_summary">选择在应用中使用的字体系列</string>
     <string name="preferences_item_appearance_placeholder_text_title">Input placeholder text</string>
     <string name="preferences_item_appearance_theme_summary">更改此选项时，andmenu 会立即重新启动。</string>
     <string name="preferences_item_appearance_accent_color">强调色</string>
