@@ -9,6 +9,7 @@ import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.matcher.ViewMatchers.withEffectiveVisibility;
 
 import android.app.LocaleManager;
 import android.content.Context;
@@ -21,6 +22,7 @@ import android.test.AndroidTestCase;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.test.core.app.ActivityScenario;
+import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
@@ -59,38 +61,53 @@ public class MainActivityTest extends AndroidTestCase {
         TimeZone.setDefault(TimeZone.getTimeZone("Asia/Tokyo"));
     }
 
+    private void waitForDatabase() {
+        long timeout = 15000;
+        long start = System.currentTimeMillis();
+        while (System.currentTimeMillis() - start < timeout) {
+            try {
+                onView(withId(R.id.commandSearchWaitingNotification)).check(matches(withEffectiveVisibility(ViewMatchers.Visibility.GONE)));
+                return;
+            } catch (Throwable t) {
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException ignored) {}
+            }
+        }
+    }
+
     @Test
-    public void testConfigAndHelpCommands() throws InterruptedException {
+    public void testConfigAndHelpCommands() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(2000);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("config"));
-            Thread.sleep(4000);
+            waitForDatabase();
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("help"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
         }
     }
 
     @Test
-    public void testDateAndPingCommands() throws InterruptedException {
+    public void testDateAndPingCommands() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(2000);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("date"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
             String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
             onView(withText(expectedDateStr)).check(matches(isDisplayed()));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
-            Thread.sleep(1000);
+            waitForDatabase();
             if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
                 onView(withText("ping6 cankurttekin.com")).check(matches(isDisplayed()));
             } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
@@ -100,48 +117,48 @@ public class MainActivityTest extends AndroidTestCase {
     }
 
     @Test
-    public void testCalculationsAndColors() throws InterruptedException {
+    public void testCalculationsAndColors() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(2000);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("\u200e= 29")).check(matches(isDisplayed()));
             onView(withText("Calculation Precision: No Error")).check(matches(isDisplayed()));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("1000: 2³ × 5³")).check(matches(isDisplayed()));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("#4D68FF")).check(matches(isDisplayed()));
             onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(isDisplayed()));
         }
     }
 
     @Test
-    public void testAppSearch() throws InterruptedException {
+    public void testAppSearch() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(2000);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("com.android.settings")).check(matches(isDisplayed()));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
         }
     }
 
     @Test
-    public void testBasicJapanese() throws InterruptedException {
+    public void testBasicJapanese() {
         Assume.assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -152,47 +169,47 @@ public class MainActivityTest extends AndroidTestCase {
         Locale.setDefault(new Locale("ja", "JP"));
 
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(3000);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("config"));
-            Thread.sleep(4000);
+            waitForDatabase();
             onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-            Thread.sleep(1000);
+            waitForDatabase();
             onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
         }
     }
 
     @Test
-    public void testStartUpHelp() throws InterruptedException {
+    public void testStartUpHelp() {
         SharedPreferences.Editor prefEdit = PreferenceManager.getDefaultSharedPreferences(context).edit();
         prefEdit.putBoolean(StartUpHelpActivity.PREF_KEY_SHOW_STARTUP_HELP, true);
         prefEdit.putBoolean("pref_apps_show_package_name", false);
         prefEdit.apply();
 
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(800);
+            waitForDatabase();
             onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
             onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
 
             onView(withId(R.id.startUpOKButton)).perform(click());
-            Thread.sleep(800);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
         }
 
         try (ActivityScenario<MainActivity> activity2 = ActivityScenario.launch(MainActivity.class)) {
-            Thread.sleep(800);
+            waitForDatabase();
             onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
             onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
 
             onView(withId(R.id.startUpCheckBoxNotToContinue)).perform(click());
-            Thread.sleep(300);
+            waitForDatabase();
             onView(withId(R.id.startUpOKButton)).perform(click());
-            Thread.sleep(800);
+            waitForDatabase();
 
             onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
 
