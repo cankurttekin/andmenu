@@ -94,6 +94,10 @@ public class MainActivityTest extends AndroidTestCase {
         onView(viewMatcher).check(assertion);
     }
 
+    private void waitForText(String text) {
+        waitForViewAssertion(withText(text), matches(withText(text)));
+    }
+
     @Test
     public void testConfigAndHelpCommands() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
@@ -121,15 +125,15 @@ public class MainActivityTest extends AndroidTestCase {
             waitForDatabase();
             waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
             String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
-            waitForViewAssertion(withText(expectedDateStr), matches(withText(expectedDateStr)));
+            waitForText(expectedDateStr);
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
             waitForDatabase();
             if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
-                waitForViewAssertion(withText("ping6 cankurttekin.com"), matches(withText("ping6 cankurttekin.com")));
+                waitForText("ping6 cankurttekin.com");
             } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
-                waitForViewAssertion(withText("ping cankurttekin.com"), matches(withText("ping cankurttekin.com")));
+                waitForText("ping cankurttekin.com");
             }
         }
     }
@@ -142,19 +146,19 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
             waitForDatabase();
-            waitForViewAssertion(withText("\u200e= 29"), matches(withText("\u200e= 29")));
-            waitForViewAssertion(withText("Calculation Precision: No Error"), matches(withText("Calculation Precision: No Error")));
+            waitForText("\u200e= 29");
+            waitForText("Calculation Precision: No Error");
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
             waitForDatabase();
-            waitForViewAssertion(withText("1000: 2³ × 5³"), matches(withText("1000: 2³ × 5³")));
+            waitForText("1000: 2³ × 5³");
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
             waitForDatabase();
-            waitForViewAssertion(withText("#4D68FF"), matches(withText("#4D68FF")));
-            waitForViewAssertion(withText("RGB (Red:77, Green:104, Blue:255)"), matches(withText("RGB (Red:77, Green:104, Blue:255)")));
+            waitForText("#4D68FF");
+            waitForText("RGB (Red:77, Green:104, Blue:255)");
         }
     }
 
@@ -166,12 +170,12 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
             waitForDatabase();
-            waitForViewAssertion(withText("com.android.settings"), matches(withText("com.android.settings")));
+            waitForText("com.android.settings");
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            waitForViewAssertion(withText("com.cankurttekin.andmenu"), matches(withText("com.cankurttekin.andmenu")));
+            waitForText("com.cankurttekin.andmenu");
         }
     }
 
@@ -197,7 +201,7 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            waitForViewAssertion(withText("com.cankurttekin.andmenu"), matches(withText("com.cankurttekin.andmenu")));
+            waitForText("com.cankurttekin.andmenu");
         }
     }
 
