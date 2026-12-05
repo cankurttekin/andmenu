@@ -24,6 +24,7 @@ import com.cankurttekin.andmenu.R;
 import com.cankurttekin.andmenu.applicationMain.lib.EditTextConfigurations;
 import com.cankurttekin.andmenu.applicationMain.lib.StyleManager;
 import com.cankurttekin.andmenu.commandSearchers.CommandSearchAggregator;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.ApplicationCommandSearcher;
 import com.cankurttekin.andmenu.dataStore.deviceLocal.WidgetsSetting;
 import com.cankurttekin.andmenu.interfaces.CandidateEntry;
 
@@ -392,10 +393,12 @@ public class MainActivity extends BaseWindowActivity {
 
         if (autoLaunch && !query.isEmpty() && primaryCandidates.size() == 1 && primaryCandidates.get(0).hasEvent()) {
             CandidateEntry singleMatch = primaryCandidates.get(0);
-            com.cankurttekin.andmenu.interfaces.EventLauncher launcher = singleMatch.getEventLauncher(this);
-            if (launcher != null) {
-                launcher.launch(this);
-                return;
+            if (singleMatch instanceof ApplicationCommandSearcher.AppOpenCandidateEntry) {
+                com.cankurttekin.andmenu.interfaces.EventLauncher launcher = singleMatch.getEventLauncher(this);
+                if (launcher != null) {
+                    launcher.launch(this);
+                    return;
+                }
             }
         }
 

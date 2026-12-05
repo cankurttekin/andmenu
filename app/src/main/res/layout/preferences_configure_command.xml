@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12sp"
+    >
+    <TextView
+        android:id="@+id/configure_command_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="?andmenuBaseTextColor"
+        android:paddingBottom="8sp"
+        tools:text="Command trigger prefix:"
+        />
+    <EditText
+        android:id="@+id/configure_command_edit_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="20sp"
+        android:padding="10sp"
+        android:inputType="textNoSuggestions"
+        android:background="?andmenuBackgroundColorOfCommand"
+        android:textColor="?andmenuBaseTextColor"
+        tools:text="c"
+        >
+        <requestFocus/>
+    </EditText>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end"
+        android:paddingTop="12sp"
+        >
+        <Button
+            android:id="@+id/configure_command_reset_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_reset_default"
+            android:layout_marginEnd="8dp"
+            />
+        <Button
+            android:id="@+id/configure_command_save_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/button_update"
+            />
+    </LinearLayout>
+</LinearLayout>

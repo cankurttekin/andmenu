@@ -57,11 +57,12 @@ public class BookmarkCommandSearcher implements CommandSearcher {
             return candidates;
         }
 
-        if (!query.toLowerCase().startsWith("b ")) {
+        String prefix = PreferenceManager.getDefaultSharedPreferences(context).getString("pref_command_prefix_bookmarks", "b");
+        if (!query.toLowerCase().startsWith(prefix.toLowerCase() + " ")) {
             return candidates;
         }
 
-        String subQuery = query.substring(2).trim();
+        String subQuery = query.substring(prefix.length() + 1).trim();
 
         BookmarkPreferences db = BookmarkPreferences.getInstance(context);
         List<BookmarkEntry> allBookmarks = db.getAllBookmarks();

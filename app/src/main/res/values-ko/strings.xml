@@ -51,6 +51,7 @@
     <string name="button_delete">삭제</string>
     <string name="button_close">닫기</string>
     <string name="button_cancel">Cancel</string>
+    <string name="button_reset_default">Reset to Default</string>
     <string name="button_increment_minimal">+</string>
     <string name="button_decrement_minimal">-</string>
 
@@ -130,6 +131,8 @@
     <string name="preferences_item_dictionary_enable_search">Enable dictionary definitions</string>
     <string name="preferences_item_dictionary_search_summary">Enable word definitions with \'define &lt;word&gt;\'</string>
     <string name="preferences_item_rss_search_summary">Enable RSS feeds search</string>
+    <string name="error_invalid_command_prefix">Command prefix cannot be empty</string>
+    <string name="preferences_item_command_trigger_summary_format">Command trigger prefix: \'%1$s\'</string>
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_title">명령어 입력창의 언어를 영어로 IME에 지시</string>
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_summary">명령어 입력창에 setImeHintLocales 를 통해 영어 입력으로 지시합니다. IME에 따라 동작이 다릅니다.</string>
     <string name="preferences_item_advanced_main_edittext_flagforceascii_title">명령어 입력창의 IME_FLAG_FORCE_ASCII 를 활성화</string>
@@ -268,7 +271,9 @@
     <string name="button_ok">OK</string>
     <string name="theme_name_dmenu">dmenu (Light or Dark, according to system setting)</string>
     <string name="theme_name_dmenu_light">dmenu Light</string>
-    <string name="theme_name_dmenu_pastel">dmenu Calm Pastel</string>
+    <string name="theme_name_dmenu_pastel">dmenu Calm Pastel (Light or Dark, according to system setting)</string>
+    <string name="theme_name_dmenu_pastel_light">dmenu Calm Pastel Light</string>
+    <string name="theme_name_dmenu_pastel_dark">dmenu Calm Pastel Dark</string>
     <string name="theme_name_pastel">Pastel (Light or Dark, according to system setting)</string>
     <string name="theme_name_pastel_light">Pastel Light</string>
     <string name="theme_name_pastel_dark">Pastel Dark</string>
@@ -306,4 +311,8 @@
     <string name="preferences_item_rss_enable_search">Enable RSS feeds search</string>
     <string name="preferences_item_appearance_upwards_title">Bottom search bar (upwards results)</string>
     <string name="preferences_item_apps_auto_launch_single_result_title">Auto-launch single result</string>
+    <string name="configure_command_label_prefix_format">Command trigger prefix for %1$s:</string>
+    <string name="toast_command_prefix_updated_format">Updated %1$s command prefix to: \'%2$s\'</string>
+    <string name="toast_command_prefix_reset_format">Reset %1$s command prefix to default: \'%2$s\'</string>
+    <string name="preferences_title_configure_command_header">Configure Command</string>
 </resources>

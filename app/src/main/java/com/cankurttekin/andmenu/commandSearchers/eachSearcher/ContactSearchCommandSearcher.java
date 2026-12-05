@@ -143,11 +143,12 @@ public class ContactSearchCommandSearcher implements CommandSearcher {
             return new ArrayList<>();
         }
 
-        if (!query.toLowerCase().startsWith("c ")) {
+        String prefix = PreferenceManager.getDefaultSharedPreferences(context).getString("pref_command_prefix_contacts", "c");
+        if (!query.toLowerCase().startsWith(prefix.toLowerCase() + " ")) {
             return new ArrayList<>();
         }
 
-        String actualQuery = query.substring(2).trim();
+        String actualQuery = query.substring(prefix.length() + 1).trim();
         if (actualQuery.isEmpty()) {
             return new ArrayList<>();
         }

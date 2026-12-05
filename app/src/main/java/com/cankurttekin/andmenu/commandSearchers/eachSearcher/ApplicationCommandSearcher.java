@@ -144,7 +144,7 @@ public class ApplicationCommandSearcher implements CommandSearcher {
         return candidates;
     }
 
-    private static class AppOpenCandidateEntry implements CandidateEntry {
+    public static class AppOpenCandidateEntry implements CandidateEntry {
         private final ApplicationInformation applicationInformation;
         private final ApplicationInfo androidApplicationInfo;
         private final String title;

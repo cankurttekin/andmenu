@@ -51,6 +51,7 @@
     <string name="button_delete">删除</string>
     <string name="button_close">关闭</string>
     <string name="button_cancel">Cancel</string>
+    <string name="button_reset_default">Reset to Default</string>
     <string name="button_increment_minimal">+</string>
     <string name="button_decrement_minimal">-</string>
 
@@ -128,6 +129,8 @@
     <string name="preferences_item_music_search_permission_explanation">Enabling music search requires permission to read audio files from your device.</string>
     <string name="preferences_item_dictionary_search_summary">Enable word definitions with \'define &lt;word&gt;\'</string>
     <string name="preferences_item_rss_search_summary">Enable RSS feeds search</string>
+    <string name="error_invalid_command_prefix">Command prefix cannot be empty</string>
+    <string name="preferences_item_command_trigger_summary_format">Command trigger prefix: \'%1$s\'</string>
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_title">在命令输入窗口上通知英语输入到键盘输入软件</string>
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_summary">命令输入窗口使用 setImeHintLocales 并设为英语语言环境。不同的键盘输入软件有不同的行为。</string>
     <string name="preferences_item_advanced_main_edittext_flagforceascii_title">在命令输入窗口上设置 IME_FLAG_FORCE_ASCII  标志</string>
@@ -268,7 +271,9 @@
     <string name="button_ok">OK</string>
     <string name="theme_name_dmenu">dmenu (Light or Dark, according to system setting)</string>
     <string name="theme_name_dmenu_light">dmenu Light</string>
-    <string name="theme_name_dmenu_pastel">dmenu Calm Pastel</string>
+    <string name="theme_name_dmenu_pastel">dmenu Calm Pastel (Light or Dark, according to system setting)</string>
+    <string name="theme_name_dmenu_pastel_light">dmenu Calm Pastel Light</string>
+    <string name="theme_name_dmenu_pastel_dark">dmenu Calm Pastel Dark</string>
     <string name="theme_name_pastel">Pastel (Light or Dark, according to system setting)</string>
     <string name="theme_name_pastel_light">Pastel Light</string>
     <string name="theme_name_pastel_dark">Pastel Dark</string>
@@ -308,4 +313,8 @@
     <string name="preferences_item_rss_enable_search">Enable RSS feeds search</string>
     <string name="preferences_item_appearance_upwards_title">Bottom search bar (upwards results)</string>
     <string name="preferences_item_apps_auto_launch_single_result_title">Auto-launch single result</string>
+    <string name="configure_command_label_prefix_format">Command trigger prefix for %1$s:</string>
+    <string name="toast_command_prefix_updated_format">Updated %1$s command prefix to: \'%2$s\'</string>
+    <string name="toast_command_prefix_reset_format">Reset %1$s command prefix to default: \'%2$s\'</string>
+    <string name="preferences_title_configure_command_header">Configure Command</string>
 </resources>

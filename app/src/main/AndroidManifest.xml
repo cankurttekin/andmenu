@@ -138,6 +138,11 @@
             android:exported="false"
             />
         <activity
+            android:name=".applicationMain.PreferencesConfigureCommandActivity"
+            android:theme="@style/AppThemeAndmenu"
+            android:exported="false"
+            />
+        <activity
             android:name=".applicationMain.StartUpHelpActivity"
             android:theme="@style/AppThemeAndmenu"
             android:exported="false"

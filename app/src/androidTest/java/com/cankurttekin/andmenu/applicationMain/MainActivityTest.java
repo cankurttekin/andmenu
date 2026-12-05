@@ -3,7 +3,7 @@ package com.cankurttekin.andmenu.applicationMain;
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
 import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.typeText;
+import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.hasChildCount;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -66,18 +66,18 @@ public class MainActivityTest extends AndroidTestCase {
         Thread.sleep(2000);
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("config"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("config"));
         // First time, load may take a time
         Thread.sleep(5000);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("random-str-which-should-match-nothing"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("random-str-which-should-match-nothing"));
         Thread.sleep(800);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(0)));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("date"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("date"));
         Thread.sleep(800);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
         // May fail if testing near the change of the day, but not caring, just retrying is fine
@@ -85,12 +85,12 @@ public class MainActivityTest extends AndroidTestCase {
         onView(withText(expectedDateStr)).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("help"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("help"));
         Thread.sleep(800);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("ping "));
+        onView(withId(R.id.mainInputText)).perform(replaceText("ping "));
         Thread.sleep(800);
         if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
             onView(withText("ping6 ")).check(matches(isDisplayed()));
@@ -101,7 +101,7 @@ public class MainActivityTest extends AndroidTestCase {
         }
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("ping cankurttekin.com"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
         Thread.sleep(800);
         if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
             onView(withText("ping6 cankurttekin.com")).check(matches(isDisplayed()));
@@ -112,34 +112,34 @@ public class MainActivityTest extends AndroidTestCase {
         }
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("1+7*4"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
         Thread.sleep(800);
         onView(withText("\u200e= 29")).check(matches(isDisplayed()));
         onView(withText("Calculation Precision: No Error")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("factor 1000"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
         Thread.sleep(800);
         onView(withText("1000: 2³ × 5³")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("#4d68ff"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
         Thread.sleep(800);
         onView(withText("#4D68FF")).check(matches(isDisplayed()));
         onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("Settings"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
         Thread.sleep(800);
         onView(withText("com.android.settings")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("andmenu"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
         Thread.sleep(800);
         onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("."));
+        onView(withId(R.id.mainInputText)).perform(replaceText("."));
         // Lots of app should match
         // Just wait and confirm no crash
         Thread.sleep(5000);
@@ -164,18 +164,18 @@ public class MainActivityTest extends AndroidTestCase {
         Thread.sleep(2000);
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("config"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("config"));
         // First time, load may take a time
         Thread.sleep(5000);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("random-str-which-should-match-nothing"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("random-str-which-should-match-nothing"));
         Thread.sleep(800);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(0)));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("date"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("date"));
         Thread.sleep(800);
         onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
         // May fail if testing near the change of the day, but not caring, just retrying is fine
@@ -189,18 +189,18 @@ public class MainActivityTest extends AndroidTestCase {
         }
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("1+7*4"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
         Thread.sleep(800);
         onView(withText("\u200e= 29")).check(matches(isDisplayed()));
         onView(withText("演算精度: 誤差なし")).check(matches(isDisplayed()));
 
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("andmenu"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
         Thread.sleep(800);
         onView(withText("com.cankurttekin.andmenu")).check(matches(isDisplayed()));
         
         onView(withId(R.id.mainInputText)).perform(clearText());
-        onView(withId(R.id.mainInputText)).perform(typeText("com.android.settings"));
+        onView(withId(R.id.mainInputText)).perform(replaceText("com.android.settings"));
         Thread.sleep(800);
         onView(withText("設定")).check(matches(isDisplayed()));
     }

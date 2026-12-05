@@ -12,6 +12,8 @@ import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.AmberLightThem
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.AmberTheme;
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuDarkTheme;
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuLightTheme;
+import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuPastelDarkTheme;
+import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuPastelLightTheme;
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuPastelTheme;
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DmenuTheme;
 import com.cankurttekin.andmenu.applicationMain.theming.eachTheme.DynamicDarkTheme;
@@ -41,6 +43,8 @@ public class AppThemeDirectory {
             new DmenuLightTheme(),
             new DmenuDarkTheme(),
             new DmenuPastelTheme(),
+            new DmenuPastelLightTheme(),
+            new DmenuPastelDarkTheme(),
             new PastelTheme(),
             new PastelLightTheme(),
             new PastelDarkTheme(),

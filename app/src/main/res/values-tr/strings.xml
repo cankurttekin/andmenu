@@ -26,7 +26,9 @@
     <string name="theme_name_dmenu">dmenu (Sistem ayarına göre Açık veya Koyu)</string>
     <string name="theme_name_dmenu_light">dmenu Açık</string>
     <string name="theme_name_dmenu_dark">dmenu Koyu</string>
-    <string name="theme_name_dmenu_pastel">dmenu Sakin Pastel</string>
+    <string name="theme_name_dmenu_pastel">dmenu Sakin Pastel (Sistem ayarına göre Açık veya Koyu)</string>
+    <string name="theme_name_dmenu_pastel_light">dmenu Sakin Pastel Açık</string>
+    <string name="theme_name_dmenu_pastel_dark">dmenu Sakin Pastel Koyu</string>
     <string name="theme_name_pastel">Pastel (Sistem ayarına göre Açık veya Koyu)</string>
     <string name="theme_name_pastel_light">Pastel Açık</string>
     <string name="theme_name_pastel_dark">Pastel Koyu</string>
@@ -171,6 +173,14 @@
     <string name="preferences_category_rss">RSS Beslemeleri</string>
     <string name="preferences_item_rss_enable_search">RSS beslemeleri aramasını etkinleştir</string>
     <string name="preferences_item_rss_search_summary">\'rss \' komutu ile RSS beslemelerini okumayı ve yönetmeyi etkinleştirir</string>
+
+    <string name="button_reset_default">Varsayılana Sıfırla</string>
+    <string name="preferences_title_configure_command_header">Komutu Yapılandır</string>
+    <string name="configure_command_label_prefix_format">%1$s için tetikleyici komut öneki:</string>
+    <string name="toast_command_prefix_updated_format">%1$s komut öneki \'%2$s\' olarak güncellendi</string>
+    <string name="toast_command_prefix_reset_format">%1$s komut öneki varsayılana sıfırlandı: \'%2$s\'</string>
+    <string name="error_invalid_command_prefix">Komut öneki boş olamaz</string>
+    <string name="preferences_item_command_trigger_summary_format">Tetikleyici komut öneki: \'%1$s\'</string>
 
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_title">Komut penceresinde klavyeye İngilizce girdi bildiriminde bulun</string>
     <string name="preferences_item_advanced_main_edittext_hint_locale_english_summary">Komut girdi penceresi setImeHintLocales kullanarak İngilizce dil ayarını bildirir.</string>

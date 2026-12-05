@@ -20,9 +20,16 @@ import androidx.preference.PreferenceFragmentCompat;
 
 import com.cankurttekin.andmenu.BuildConfig;
 import com.cankurttekin.andmenu.R;
+import com.cankurttekin.andmenu.applicationMain.lib.CommandSwitchPreference;
 import com.cankurttekin.andmenu.applicationMain.lib.ConfigManager;
 import com.cankurttekin.andmenu.applicationMain.lib.EditTextConfigurations;
 import com.cankurttekin.andmenu.applicationMain.theming.AppThemeDirectory;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.BookmarkCommandSearcher;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.ContactSearchCommandSearcher;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.DevToolsCommandSearcher;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.DictionaryCommandSearcher;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.MusicCommandSearcher;
+import com.cankurttekin.andmenu.commandSearchers.eachSearcher.NoteCommandSearcher;
 import com.cankurttekin.andmenu.commandSearchers.lib.StringMatchStrategy;
 import com.cankurttekin.andmenu.commands.urls.WebSearchEngine;
 import com.cankurttekin.andmenu.commands.urls.WebSearchEnginesDatabase;
@@ -204,6 +211,69 @@ public class PreferencesFragment extends PreferenceFragmentCompat {
 
         if (Build.VERSION.SDK_INT < 24) {
             findPreference(EditTextConfigurations.PREF_KEY_MAIN_EDITTEXT_HINT_LOCALE_ENGLISH).setVisible(false);
+        }
+
+        setupCommandConfigPreference(
+                ContactSearchCommandSearcher.PREF_CONTACT_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_contacts",
+                getString(R.string.preferences_category_contacts),
+                "c",
+                getString(R.string.preferences_item_contacts_search_permission_explanation)
+        );
+        setupCommandConfigPreference(
+                MusicCommandSearcher.PREF_MUSIC_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_music",
+                getString(R.string.preferences_category_music),
+                "m",
+                getString(R.string.preferences_item_music_search_permission_explanation)
+        );
+        setupCommandConfigPreference(
+                BookmarkCommandSearcher.PREF_BOOKMARK_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_bookmarks",
+                getString(R.string.preferences_category_bookmarks),
+                "b",
+                getString(R.string.preferences_item_bookmark_search_summary)
+        );
+        setupCommandConfigPreference(
+                NoteCommandSearcher.PREF_NOTE_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_notes",
+                getString(R.string.preferences_category_notes),
+                "n",
+                getString(R.string.preferences_item_note_search_summary)
+        );
+        setupCommandConfigPreference(
+                DevToolsCommandSearcher.PREF_DEVTOOLS_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_devtools",
+                getString(R.string.preferences_category_devtools),
+                "dev",
+                getString(R.string.preferences_item_devtools_search_summary)
+        );
+        setupCommandConfigPreference(
+                DictionaryCommandSearcher.PREF_DICTIONARY_SEARCH_ENABLED_KEY,
+                "pref_command_prefix_dictionary",
+                getString(R.string.preferences_category_dictionary),
+                "define",
+                getString(R.string.preferences_item_dictionary_search_summary)
+        );
+    }
+
+    private void setupCommandConfigPreference(String switchPrefKey, String commandPrefKey, String commandName, String defaultPrefix, String baseExplanation) {
+        CommandSwitchPreference pref = findPreference(switchPrefKey);
+        if (pref != null && getContext() != null) {
+            String currentPrefix = androidx.preference.PreferenceManager.getDefaultSharedPreferences(getContext()).getString(commandPrefKey, defaultPrefix);
+            String prefixSummary = getString(R.string.preferences_item_command_trigger_summary_format, currentPrefix);
+            if (baseExplanation != null && !baseExplanation.isEmpty()) {
+                pref.setSummary(prefixSummary + " • " + baseExplanation);
+            } else {
+                pref.setSummary(prefixSummary);
+            }
+            pref.setOnMainRowClickListener(preference -> {
+                Intent intent = new Intent(getContext(), PreferencesConfigureCommandActivity.class);
+                intent.putExtra(PreferencesConfigureCommandActivity.EXTRA_COMMAND_KEY, commandPrefKey);
+                intent.putExtra(PreferencesConfigureCommandActivity.EXTRA_COMMAND_NAME, commandName);
+                intent.putExtra(PreferencesConfigureCommandActivity.EXTRA_COMMAND_DEFAULT, defaultPrefix);
+                startActivity(intent);
+            });
         }
     }
 
