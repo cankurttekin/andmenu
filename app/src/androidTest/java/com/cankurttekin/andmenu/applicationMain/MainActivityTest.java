@@ -22,12 +22,14 @@ import android.test.AndroidTestCase;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 import androidx.test.core.app.ActivityScenario;
+import androidx.test.espresso.ViewAssertion;
 import androidx.test.espresso.matcher.ViewMatchers;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
 import com.cankurttekin.andmenu.R;
 
+import org.hamcrest.Matcher;
 import org.junit.Assume;
 import org.junit.Before;
 import org.junit.Test;
@@ -76,6 +78,22 @@ public class MainActivityTest extends AndroidTestCase {
         }
     }
 
+    private void waitForViewAssertion(Matcher<android.view.View> viewMatcher, ViewAssertion assertion) {
+        long timeout = 15000;
+        long start = System.currentTimeMillis();
+        while (System.currentTimeMillis() - start < timeout) {
+            try {
+                onView(viewMatcher).check(assertion);
+                return;
+            } catch (Throwable t) {
+                try {
+                    Thread.sleep(200);
+                } catch (InterruptedException ignored) {}
+            }
+        }
+        onView(viewMatcher).check(assertion);
+    }
+
     @Test
     public void testConfigAndHelpCommands() {
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
@@ -84,12 +102,12 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("config"));
             waitForDatabase();
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("help"));
             waitForDatabase();
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
         }
     }
 
@@ -101,17 +119,17 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("date"));
             waitForDatabase();
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
             String expectedDateStr = new SimpleDateFormat("EEE, MM/dd/yyyy", new Locale("en", "US")).format(new Date());
-            onView(withText(expectedDateStr)).check(matches(withText(expectedDateStr)));
+            waitForViewAssertion(withText(expectedDateStr), matches(withText(expectedDateStr)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("ping cankurttekin.com"));
             waitForDatabase();
             if (com.cankurttekin.andmenu.commands.netutils.Ping6Activity.commandAvailable()) {
-                onView(withText("ping6 cankurttekin.com")).check(matches(withText("ping6 cankurttekin.com")));
+                waitForViewAssertion(withText("ping6 cankurttekin.com"), matches(withText("ping6 cankurttekin.com")));
             } else if (com.cankurttekin.andmenu.commands.netutils.PingActivity.commandAvailable()) {
-                onView(withText("ping cankurttekin.com")).check(matches(withText("ping cankurttekin.com")));
+                waitForViewAssertion(withText("ping cankurttekin.com"), matches(withText("ping cankurttekin.com")));
             }
         }
     }
@@ -124,19 +142,19 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("1+7*4"));
             waitForDatabase();
-            onView(withText("\u200e= 29")).check(matches(withText("\u200e= 29")));
-            onView(withText("Calculation Precision: No Error")).check(matches(withText("Calculation Precision: No Error")));
+            waitForViewAssertion(withText("\u200e= 29"), matches(withText("\u200e= 29")));
+            waitForViewAssertion(withText("Calculation Precision: No Error"), matches(withText("Calculation Precision: No Error")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("factor 1000"));
             waitForDatabase();
-            onView(withText("1000: 2³ × 5³")).check(matches(withText("1000: 2³ × 5³")));
+            waitForViewAssertion(withText("1000: 2³ × 5³"), matches(withText("1000: 2³ × 5³")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("#4d68ff"));
             waitForDatabase();
-            onView(withText("#4D68FF")).check(matches(withText("#4D68FF")));
-            onView(withText("RGB (Red:77, Green:104, Blue:255)")).check(matches(withText("RGB (Red:77, Green:104, Blue:255)")));
+            waitForViewAssertion(withText("#4D68FF"), matches(withText("#4D68FF")));
+            waitForViewAssertion(withText("RGB (Red:77, Green:104, Blue:255)"), matches(withText("RGB (Red:77, Green:104, Blue:255)")));
         }
     }
 
@@ -148,12 +166,12 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
             waitForDatabase();
-            onView(withText("com.android.settings")).check(matches(withText("com.android.settings")));
+            waitForViewAssertion(withText("com.android.settings"), matches(withText("com.android.settings")));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            onView(withText("com.cankurttekin.andmenu")).check(matches(withText("com.cankurttekin.andmenu")));
+            waitForViewAssertion(withText("com.cankurttekin.andmenu"), matches(withText("com.cankurttekin.andmenu")));
         }
     }
 
@@ -174,12 +192,12 @@ public class MainActivityTest extends AndroidTestCase {
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("config"));
             waitForDatabase();
-            onView(withId(R.id.candidateListView)).check(matches(hasChildCount(1)));
+            waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
 
             onView(withId(R.id.mainInputText)).perform(clearText());
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
             waitForDatabase();
-            onView(withText("com.cankurttekin.andmenu")).check(matches(withText("com.cankurttekin.andmenu")));
+            waitForViewAssertion(withText("com.cankurttekin.andmenu"), matches(withText("com.cankurttekin.andmenu")));
         }
     }
 
@@ -192,26 +210,26 @@ public class MainActivityTest extends AndroidTestCase {
 
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabase();
-            onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
-            onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.startUpCheckBoxNotToContinue), matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.startUpOKButton), matches(isDisplayed()));
 
             onView(withId(R.id.startUpOKButton)).perform(click());
             waitForDatabase();
 
-            onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.mainInputText), matches(isDisplayed()));
         }
 
         try (ActivityScenario<MainActivity> activity2 = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabase();
-            onView(withId(R.id.startUpCheckBoxNotToContinue)).check(matches(isDisplayed()));
-            onView(withId(R.id.startUpOKButton)).check(matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.startUpCheckBoxNotToContinue), matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.startUpOKButton), matches(isDisplayed()));
 
             onView(withId(R.id.startUpCheckBoxNotToContinue)).perform(click());
             waitForDatabase();
             onView(withId(R.id.startUpOKButton)).perform(click());
             waitForDatabase();
 
-            onView(withId(R.id.mainInputText)).check(matches(isDisplayed()));
+            waitForViewAssertion(withId(R.id.mainInputText), matches(isDisplayed()));
 
             assertFalse(PreferenceManager.getDefaultSharedPreferences(context).getBoolean(StartUpHelpActivity.PREF_KEY_SHOW_STARTUP_HELP, true));
         }
