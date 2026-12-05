@@ -28,6 +28,7 @@ public class AutoLaunchSingleResultTest {
         context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         SharedPreferences.Editor prefEdit = PreferenceManager.getDefaultSharedPreferences(context).edit();
         prefEdit.putBoolean("pref_apps_auto_launch_single_result", true);
+        prefEdit.putString(com.cankurttekin.andmenu.commands.urls.WebSearchEnginesDatabase.PREF_KEY_DEFAULT_SEARCH, "default-web-google");
         prefEdit.apply();
     }
 
