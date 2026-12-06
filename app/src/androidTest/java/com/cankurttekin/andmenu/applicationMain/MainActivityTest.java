@@ -164,6 +164,8 @@ public class MainActivityTest extends AndroidTestCase {
 
     @Test
     public void testAppSearch() {
+        Assume.assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
+
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabase();
 
