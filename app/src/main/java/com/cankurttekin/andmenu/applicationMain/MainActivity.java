@@ -478,4 +478,8 @@ public class MainActivity extends BaseWindowActivity {
         @Override
         public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
     }
+
+    public CommandSearchAggregator getCommandSearchAggregator() {
+        return this.commandSearchAggregator;
+    }
 }
