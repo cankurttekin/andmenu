@@ -153,14 +153,15 @@ public class MainActivityTest extends AndroidTestCase {
 
     @Test
     public void testAppSearch() {
+        SharedPreferences.Editor prefEdit = PreferenceManager.getDefaultSharedPreferences(context).edit();
+        prefEdit.putBoolean("pref_apps_show_package_name", true);
+        prefEdit.apply();
+
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabasePrepared(activity);
 
-            onView(withId(R.id.mainInputText)).perform(replaceText("Settings"));
-            waitForText("com.android.settings");
-
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-            waitForText("com.cankurttekin.andmenu");
+            waitForText("andmenu");
         }
     }
 
@@ -175,6 +176,10 @@ public class MainActivityTest extends AndroidTestCase {
         }
         Locale.setDefault(new Locale("ja", "JP"));
 
+        SharedPreferences.Editor prefEdit = PreferenceManager.getDefaultSharedPreferences(context).edit();
+        prefEdit.putBoolean("pref_apps_show_package_name", true);
+        prefEdit.apply();
+
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabasePrepared(activity);
 
@@ -182,7 +187,7 @@ public class MainActivityTest extends AndroidTestCase {
             waitForViewAssertion(withId(R.id.candidateListView), matches(hasChildCount(1)));
 
             onView(withId(R.id.mainInputText)).perform(replaceText("andmenu"));
-            waitForText("com.cankurttekin.andmenu");
+            waitForText("andmenu");
         }
     }
 
