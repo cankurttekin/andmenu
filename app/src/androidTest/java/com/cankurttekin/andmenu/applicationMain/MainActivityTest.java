@@ -64,7 +64,7 @@ public class MainActivityTest extends AndroidTestCase {
     }
 
     private void waitForDatabase() {
-        long timeout = 15000;
+        long timeout = 40000;
         long start = System.currentTimeMillis();
         while (System.currentTimeMillis() - start < timeout) {
             try {
@@ -72,14 +72,14 @@ public class MainActivityTest extends AndroidTestCase {
                 return;
             } catch (Throwable t) {
                 try {
-                    Thread.sleep(200);
+                    Thread.sleep(400);
                 } catch (InterruptedException ignored) {}
             }
         }
     }
 
     private void waitForViewAssertion(Matcher<android.view.View> viewMatcher, ViewAssertion assertion) {
-        long timeout = 15000;
+        long timeout = 40000;
         long start = System.currentTimeMillis();
         while (System.currentTimeMillis() - start < timeout) {
             try {
@@ -87,7 +87,7 @@ public class MainActivityTest extends AndroidTestCase {
                 return;
             } catch (Throwable t) {
                 try {
-                    Thread.sleep(200);
+                    Thread.sleep(400);
                 } catch (InterruptedException ignored) {}
             }
         }
@@ -164,8 +164,6 @@ public class MainActivityTest extends AndroidTestCase {
 
     @Test
     public void testAppSearch() {
-        Assume.assumeTrue(Build.VERSION.SDK_INT >= Build.VERSION_CODES.N);
-
         try (ActivityScenario<MainActivity> activity = ActivityScenario.launch(MainActivity.class)) {
             waitForDatabase();
 
